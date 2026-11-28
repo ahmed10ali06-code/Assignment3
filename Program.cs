@@ -1,4 +1,5 @@
-﻿using static System.Runtime.InteropServices.JavaScript.JSType;
+﻿using System.Drawing;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Assignment3;
 
@@ -59,12 +60,21 @@ internal class Program
         #region Q7
 
         //Rewrite the method from question 5 as AddBonusPagesByRef(ref int pages) using ref.and print pages afterward. How is the result different from question 5 ?
-        int pages = 400;
+        //int pages = 400;
 
-        AddBonusPagesByRef(ref pages);
+        //AddBonusPagesByRef(ref pages);
 
-        Console.WriteLine(pages);
+        //Console.WriteLine(pages);
         // the value will change to 450 because this tim we passed the reference not a copy of the value  so the method changed the original value
+
+        #endregion
+
+        #region Q8
+        //Write a method ReplaceArray(ref double[] prices) that replaces prices entirely with anew array { 10.0, 12.5, 15.0 }.Call it with your prices array and print prices.Length afterward.
+        double[] prices = { 25.5, 40.0 };
+        Console.WriteLine(prices.Length);
+        ReplaceArray(ref prices);
+        Console.WriteLine(prices.Length);
 
         #endregion
 
@@ -91,5 +101,11 @@ internal class Program
     {
         pages += 50;
         return pages;
+    }
+
+    static double[] ReplaceArray(ref double[] prices)
+    {
+        prices = new double[] { 10.0, 12.5, 15.0 };
+        return prices;
     }
 }
