@@ -35,12 +35,25 @@ internal class Program
         #endregion
 
         #region Q5
-        int pages = 400;
+        // Write a method AddBonusPages(int pages) that adds 50 to pages. Call it with a variable int pages = 400; and print pages afterward. What do you expect to see, and why?
+        //int pages = 400;
 
-        Console.WriteLine(AddBonusPages(pages));
+        //Console.WriteLine(AddBonusPages(pages));
 
-        Console.WriteLine(pages);
+        //Console.WriteLine(pages);
+        //i will see 400
         //nothing changes because the method takes a copy of the value of the value not a reference so if something changes nothing will happen to the original
+        #endregion
+
+        #region Q6
+        //Write a method ApplyDiscount(double[] prices) that subtracts 5 from prices[0]. Call it with double[] prices = { 25.5, 40.0 }; and print prices[0] afterward.What do you expect to
+        //see, and why?
+
+        double[] prices = { 25.5, 40.0 };
+        ApplyDiscount(prices);
+        Console.WriteLine(prices[0]);
+        // it will chage to 20.5 because it passes the reference to the method, and the method will change the original value
+
         #endregion
 
 
@@ -56,5 +69,10 @@ internal class Program
     static int AddBonusPages(int pages)
     {
         return pages + 50;
+    }
+    static double[] ApplyDiscount(double[] prices)
+    {
+        prices[0] = prices[0] - 5;
+        return prices;
     }
 }
