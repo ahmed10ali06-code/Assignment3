@@ -80,10 +80,16 @@ internal class Program
 
         #region Q9
         //Write a method bool TryGetPrice(string title, out double price) that returns true and sets price to 25.5 if title is "Clean Code", otherwise returns false and sets price to 0.Call it and print the price if found
-        string title = "Clean Code";
-        TryGetPrice(title, out double price);
+        //string title = "Clean Code";
+        //TryGetPrice(title, out double price);
 
-        Console.WriteLine(price);
+        //Console.WriteLine(price);
+
+        #endregion
+        #region Q10
+        //Write a method PrintBookInfo(string title, int pages = 300) where pages is optional. Call it once with only a title, and once passing both a title and pages.
+        PrintBookInfo("Clean Code");
+        PrintBookInfo("The Pragmatic Programmer", 350);
 
         #endregion
 
@@ -129,5 +135,9 @@ internal class Program
          price = 0;
          return false;
         
+    }
+    static void PrintBookInfo(string title, int pages = 300)
+    {
+        Console.WriteLine( title +" "+ pages);
     }
 }
