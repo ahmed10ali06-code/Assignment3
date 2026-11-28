@@ -88,10 +88,15 @@ internal class Program
         #endregion
         #region Q10
         //Write a method PrintBookInfo(string title, int pages = 300) where pages is optional. Call it once with only a title, and once passing both a title and pages.
-        PrintBookInfo("Clean Code");
-        PrintBookInfo("The Pragmatic Programmer", 350);
+        //PrintBookInfo("Clean Code");
+        //PrintBookInfo("The Pragmatic Programmer", 350);
 
         #endregion
+
+        #region Q11
+        PrintBookInfo(pages: 100, title: "Clean code");
+        #endregion
+
 
     }
     static void PrintWelcomeMessage()
