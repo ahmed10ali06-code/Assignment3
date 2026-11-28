@@ -49,13 +49,24 @@ internal class Program
         //Write a method ApplyDiscount(double[] prices) that subtracts 5 from prices[0]. Call it with double[] prices = { 25.5, 40.0 }; and print prices[0] afterward.What do you expect to
         //see, and why?
 
-        double[] prices = { 25.5, 40.0 };
-        ApplyDiscount(prices);
-        Console.WriteLine(prices[0]);
+        //double[] prices = { 25.5, 40.0 };
+        //ApplyDiscount(prices);
+        //Console.WriteLine(prices[0]);
         // it will chage to 20.5 because it passes the reference to the method, and the method will change the original value
 
         #endregion
 
+        #region Q7
+
+        //Rewrite the method from question 5 as AddBonusPagesByRef(ref int pages) using ref.and print pages afterward. How is the result different from question 5 ?
+        int pages = 400;
+
+        AddBonusPagesByRef(ref pages);
+
+        Console.WriteLine(pages);
+        // the value will change to 450 because this tim we passed the reference not a copy of the value  so the method changed the original value
+
+        #endregion
 
     }
     static void PrintWelcomeMessage()
@@ -68,11 +79,17 @@ internal class Program
     }
     static int AddBonusPages(int pages)
     {
+
         return pages + 50;
     }
     static double[] ApplyDiscount(double[] prices)
     {
         prices[0] = prices[0] - 5;
         return prices;
+    }
+    static int AddBonusPagesByRef(ref int pages)
+    {
+        pages += 50;
+        return pages;
     }
 }
