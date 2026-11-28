@@ -29,9 +29,18 @@ internal class Program
         #region Q4
         //Write a method PrintBookTitle(string title) that prints "Book title: " + title. Call it with "Clean Code".
 
-        string title = "Clean Code";
-        PrintBookTitle(title);
+        //string title = "Clean Code";
+        //PrintBookTitle(title);
 
+        #endregion
+
+        #region Q5
+        int pages = 400;
+
+        Console.WriteLine(AddBonusPages(pages));
+
+        Console.WriteLine(pages);
+        //nothing changes because the method takes a copy of the value of the value not a reference so if something changes nothing will happen to the original
         #endregion
 
 
@@ -43,5 +52,9 @@ internal class Program
     static void PrintBookTitle(string title)
     {
         Console.WriteLine("Book title: " + title);
+    }
+    static int AddBonusPages(int pages)
+    {
+        return pages + 50;
     }
 }
