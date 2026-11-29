@@ -94,7 +94,12 @@ internal class Program
         #endregion
 
         #region Q11
-        PrintBookInfo(pages: 100, title: "Clean code");
+        //PrintBookInfo(pages: 100, title: "Clean code");
+        #endregion
+
+        #region Q12
+        //Write a method PrintAllTitles(params string[] titles) that prints each title on its own line. Call it with three book titles.
+        PrintAllTitles("C#", ".NET", "Clean Code");
         #endregion
 
 
@@ -136,13 +141,21 @@ internal class Program
             return true;
 
         }
-       
+        else { 
          price = 0;
          return false;
+         }
         
     }
     static void PrintBookInfo(string title, int pages = 300)
     {
         Console.WriteLine( title +" "+ pages);
+    }
+    static void PrintAllTitles(params string[] titles)
+    {
+        foreach (string title in titles)
+        {
+            Console.WriteLine(title);
+        }
     }
 }
